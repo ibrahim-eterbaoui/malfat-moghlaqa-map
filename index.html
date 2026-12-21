@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ملفات مغلقة — خريطة الألغاز الموثقة</title>
+<meta name="description" content="خريطة تفاعلية لألغاز موثقة من العالم: ما يثبته الدليل، وما بقي فرضية، وما هو فلكلور. مشروع قناة ملفات مغلقة.">
+<meta name="theme-color" content="#080d1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080d1a'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23d9b25f' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23d9b25f'/%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#080d1a; --navy-2:#0b1324; --panel:#101a2e; --panel-2:#14203a;
+  --line:#22304d; --gold:#d9b25f; --gold-2:#f2d79a; --text:#e9eef8; --muted:#93a3bd;
+  --ok:#6fd3a2; --hyp:#e8b96b; --folk:#a99bd6;
+  --radius:16px; --shadow:0 18px 40px rgba(0,0,0,.45);
+  --font:"Cairo","Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(217,178,95,.10), transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, rgba(63,105,168,.16), transparent 60%),
+    var(--navy);
+  color:var(--text); font-family:var(--font); line-height:1.7; -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+a{color:var(--gold-2)}
+a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--gold-2); outline-offset:3px; border-radius:8px}
+.skip{position:absolute;inset-inline-start:-9999px;top:8px;background:var(--gold);color:#1a1205;padding:10px 16px;border-radius:10px;font-weight:700;z-index:99}
+.skip:focus{inset-inline-start:12px}
+header.site{
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg, rgba(16,26,46,.92), rgba(8,13,26,.92));
+  backdrop-filter:blur(6px);
+}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.bar{display:flex;align-items:center;gap:16px;padding:14px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:44px;height:44px;flex:0 0 auto;border-radius:12px;border:1px solid rgba(217,178,95,.5);
+  background:radial-gradient(circle at 30% 25%, rgba(217,178,95,.35), rgba(8,13,26,.9) 70%);
+  display:grid;place-items:center;box-shadow:inset 0 0 18px rgba(217,178,95,.18)}
+.brand h1{font-size:1.22rem;margin:0;font-weight:800;letter-spacing:.2px}
+.brand p{margin:0;color:var(--muted);font-size:.82rem}
+.grow{flex:1 1 auto}
+.yt-btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:.9rem;
+  color:#0f0b02;background:linear-gradient(180deg,var(--gold-2),var(--gold));
+  padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.25);
+  box-shadow:0 6px 18px rgba(217,178,95,.22); transition:transform .15s ease, filter .15s ease}
+.yt-btn:hover{transform:translateY(-1px);filter:brightness(1.06);color:#0f0b02}
+.yt-btn svg{width:20px;height:20px;flex:0 0 auto}
+
+.controls{padding:18px 0 6px}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{position:relative;flex:1 1 320px;min-width:0}
+.search input{
+  width:100%;padding:13px 46px 13px 16px;border-radius:12px;border:1px solid var(--line);
+  background:var(--panel);color:var(--text);font-family:var(--font);font-size:1rem;
+}
+.search input::placeholder{color:#6f7f99}
+.search svg{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.chip{
+  font-family:var(--font);font-size:.9rem;font-weight:600;color:var(--muted);cursor:pointer;
+  background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;
+  transition:all .15s ease
+}
+.chip:hover{color:var(--text);border-color:#33456a}
+.chip[aria-pressed="true"]{color:#1a1205;background:linear-gradient(180deg,var(--gold-2),var(--gold));border-color:transparent}
+.count{color:var(--muted);font-size:.85rem;margin:6px 0 0}
+
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,.95fr);gap:22px;padding:18px 0 40px;align-items:start}
+.mapcard{position:relative;background:linear-gradient(180deg,var(--navy-2),#070c17);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.mapcard .hint{position:absolute;top:12px;inset-inline-start:14px;font-size:.78rem;color:var(--muted);background:rgba(8,13,26,.72);padding:5px 10px;border-radius:999px;border:1px solid var(--line);pointer-events:none}
+svg.world{display:block;width:100%;height:auto;touch-action:manipulation}
+.world .ocean{fill:#070d19}
+.world .graticule{stroke:#12203a;stroke-width:.7;fill:none}
+.world .land{fill:#182643;stroke:#2a3d61;stroke-width:.7;stroke-linejoin:round}
+.world .marker{cursor:pointer;outline:none}
+.world .marker .dot{fill:var(--gold);stroke:#0a1120;stroke-width:1.6;transition:fill .15s ease, transform .15s ease;transform-box:fill-box;transform-origin:center}
+.world .marker .hit{fill:transparent;stroke:none}
+.world .marker .halo{fill:rgba(217,178,95,.18);stroke:rgba(217,178,95,.45);stroke-width:1}
+.world .marker:hover .dot,.world .marker:focus-visible .dot,.world .marker.active .dot{fill:#ffe6ad;transform:scale(1.45)}
+.world .marker:focus-visible .halo{stroke:#ffe6ad;stroke-width:2}
+.world .marker.nolabel:not(:hover):not(:focus-visible) text{display:none}
+.world .marker text{font-family:var(--font);font-size:11px;font-weight:700;fill:#f4ead2;paint-order:stroke;stroke:#080d1a;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.world .marker.dim{opacity:.18}
+.world .marker.active .halo{fill:rgba(242,215,154,.30)}
+.zoombar{position:absolute;top:10px;inset-inline-end:10px;display:flex;flex-direction:row;gap:6px;z-index:2}
+.zoombar button{width:32px;height:32px;border-radius:10px;cursor:pointer;font-family:var(--font);font-size:1rem;font-weight:800;
+  color:var(--text);background:rgba(8,13,26,.82);border:1px solid var(--line);display:grid;place-items:center;line-height:1}
+.zoombar button:hover{border-color:var(--gold);color:var(--gold-2)}
+.zoombar button[data-zoom="reset"]{font-size:.7rem}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:10px 14px 14px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--line)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+.list{display:flex;flex-direction:column;gap:10px;max-height:640px;overflow:auto;padding-inline-end:4px}
+.list h2{font-size:.95rem;color:var(--muted);font-weight:700;margin:0 0 2px}
+.item{
+  text-align:start;width:100%;font-family:var(--font);cursor:pointer;color:var(--text);
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  display:grid;gap:4px;transition:border-color .15s ease, background .15s ease, transform .15s ease
+}
+.item:hover{border-color:#3a4f79;background:var(--panel-2);transform:translateY(-1px)}
+.item[aria-current="true"]{border-color:var(--gold);box-shadow:0 0 0 1px rgba(217,178,95,.35) inset}
+.item .t{font-weight:700;font-size:.98rem;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.item .m{color:var(--muted);font-size:.8rem}
+.badge{font-size:.72rem;font-weight:700;color:#0f0b02;background:var(--gold);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.badge.air{background:#8fc2f5}
+.badge.sea{background:#7fd3c4}
+.badge.land{background:#d3b98f}
+.badge.people{background:#c3a9e8}
+.empty{color:var(--muted);text-align:center;padding:28px 10px;border:1px dashed var(--line);border-radius:12px}
+
+/* ---- card panel ---- */
+.panel{
+  background:linear-gradient(180deg,var(--panel-2),var(--panel));
+  border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  display:flex;flex-direction:column;overflow:hidden
+}
+.panel-head{padding:16px 18px 12px;border-bottom:1px solid var(--line);position:relative;background:linear-gradient(180deg,rgba(217,178,95,.08),transparent)}
+.panel-head h2{margin:0;font-size:1.18rem;font-weight:800;padding-inline-end:36px}
+.panel-head .meta{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.82rem;margin-top:6px}
+.panel-head .meta span{display:inline-flex;align-items:center;gap:6px}
+.close{
+  position:absolute;top:12px;inset-inline-end:12px;width:34px;height:34px;border-radius:10px;cursor:pointer;
+  background:rgba(8,13,26,.6);border:1px solid var(--line);color:var(--text);font-size:1.1rem;line-height:1;
+  display:grid;place-items:center
+}
+.close:hover{background:#1b2842}
+.panel-body{padding:6px 18px 18px}
+.sec{padding:14px 0;border-bottom:1px dashed rgba(255,255,255,.07)}
+.sec:last-of-type{border-bottom:none}
+.sec h3{margin:0 0 8px;font-size:.92rem;font-weight:800;display:flex;align-items:center;gap:8px}
+.sec h3::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;flex:0 0 auto;box-shadow:0 0 12px currentColor}
+.sec.ok h3{color:var(--ok)} .sec.hyp h3{color:var(--hyp)} .sec.folk h3{color:var(--folk)}
+.sec ul{margin:0;padding-inline-start:18px}
+.sec li{margin:0 0 7px;font-size:.93rem;color:#dfe6f2}
+.sec.folk li{color:#cfc7e6}
+.src{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.src a{display:inline-flex;align-items:flex-start;gap:8px;font-size:.88rem;color:var(--gold-2);text-decoration:none;line-height:1.5}
+.src a:hover{text-decoration:underline;color:#fff}
+.src svg{width:15px;height:15px;flex:0 0 auto;margin-top:3px;opacity:.8}
+.ep{display:inline-flex;align-items:center;gap:10px;margin-top:14px;text-decoration:none;font-weight:800;font-size:.92rem;
+  color:#0f0b02;background:linear-gradient(180deg,var(--gold-2),var(--gold));padding:11px 16px;border-radius:12px;
+  box-shadow:0 8px 20px rgba(217,178,95,.2)}
+.ep:hover{filter:brightness(1.07);color:#0f0b02}
+.ep svg{width:20px;height:20px}
+.note{margin-top:12px;font-size:.82rem;color:var(--muted);background:rgba(8,13,26,.45);border:1px dashed var(--line);border-radius:10px;padding:9px 12px}
+.panel-empty{padding:34px 20px;text-align:center;color:var(--muted);font-size:.92rem}
+.panel-empty strong{display:block;color:var(--text);font-size:1rem;margin-bottom:6px}
+
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:.82rem;padding:20px 0 34px}
+footer.site .wrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer.site a{color:var(--gold-2);text-decoration:none}
+
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .panel{max-height:none}
+  .list{max-height:none}
+}
+@media (max-width:600px){
+  .bar{padding:12px 0}
+  .brand h1{font-size:1.05rem}
+  .brand p{display:none}
+  .yt-btn{font-size:.82rem;padding:9px 13px}
+  .chips{gap:6px}
+  .chip{padding:7px 12px;font-size:.84rem}
+  .panel-head h2{font-size:1.05rem}
+  .sec li{font-size:.9rem}
+  .mapcard .hint{display:none}
+  .legend{font-size:.72rem;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#cases">تجاوز إلى قائمة الملفات</a>
+<header class="site">
+  <div class="wrap bar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f2d79a" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6" fill="#f2d79a" stroke="none"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg>
+      </span>
+      <div>
+        <h1>ملفات مغلقة</h1>
+        <p>خريطة تفاعلية لألغاز موثّقة: الدليل، الفرضية، والفلكلور</p>
+      </div>
+    </div>
+    <span class="grow"></span>
+    <a class="yt-btn" href="https://www.youtube.com/@malfat_moghlaqa1" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9C22 15.1 22 12 22 12s0-3.1-.4-4.8ZM10 15.2V8.8l5.5 3.2L10 15.2Z"/></svg>
+      القناة على يوتيوب
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls" aria-label="البحث والتصفية">
+    <div class="searchrow">
+      <div class="search">
+        <label for="q" class="sr-only" style="position:absolute;inset-inline-start:-9999px">ابحث في الملفات</label>
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث باسم اللغز أو المكان…">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </div>
+    </div>
+    <div class="chips" role="group" aria-label="تصفية حسب النوع" id="chips"></div>
+    <p class="count" id="count" aria-live="polite" role="status"></p>
+  </section>
+
+  <div class="layout">
+    <section class="mapcard" aria-label="خريطة الألغاز">
+      <span class="hint">اضغط على أي نقطة ذهبية</span>
+      <svg class="world" id="world" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="mapTitle mapDesc">
+        <title id="mapTitle">خريطة العالم مع مواقع الملفات</title>
+        <desc id="mapDesc">خريطة تفاعلية: كل نقطة ذهبية هي ملف موثّق يمكن فتحه للاطلاع على الأدلة والمصادر.</desc>
+        <rect class="ocean" x="0" y="0" width="1000" height="400"></rect>
+        <g id="graticule" aria-hidden="true"></g>
+        <g id="land" aria-hidden="true"></g>
+        <g id="markers"></g>
+      </svg>
+      <div class="zoombar" role="group" aria-label="تكبير وتصغير الخريطة">
+        <button type="button" data-zoom="in" aria-label="تكبير">+</button>
+        <button type="button" data-zoom="out" aria-label="تصغير">−</button>
+        <button type="button" data-zoom="reset" aria-label="إظهار الخريطة كاملة">الكل</button>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:#8fc2f5"></i> طيران</span>
+        <span><i style="background:#7fd3c4"></i> بحري</span>
+        <span><i style="background:#d3b98f"></i> بري</span>
+        <span><i style="background:#c3a9e8"></i> أشخاص</span>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div id="panel" class="panel" hidden></div>
+      <div id="cases">
+        <h2 id="listTitle">الملفات</h2>
+        <div class="list" id="list"></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>مشروع خاص بقناة <a href="https://www.youtube.com/@malfat_moghlaqa1" target="_blank" rel="noopener">ملفات مغلقة</a> — كل ملف يعتمد على مصادره المذكورة داخله.</span>
+    <span>الخريطة مرسومة محليًا، والصفحة تعمل دون أي خدمة خارجية.</span>
+  </div>
+</footer>
+<script src="map.js"></script>
+<script>
+/* بيانات الملفات: كل ملف يفصل بين ما يثبته الدليل، وما بقي فرضية، وما هو فلكلور. */
+const CASES = [
+{
+  id:"mh370", title:"الرحلة MH370", type:"air", date:"8 مارس 2014", place:"جنوب المحيط الهندي",
+  lat:-35, lon:93, focus:"منطقة البحث جنوب المحيط الهندي",
+  established:[
+    "أقلعت رحلة الخطوط الماليزية 370 من كوالالمبور إلى بكين في 8 مارس 2014 وعلى متنها 239 شخصًا: 227 راكبًا و12 من الطاقم.",
+    "آخر اتصال صوتي كان في 01:19 بتوقيت ماليزيا، ثم توقف الرادار العسكري عن تتبع الطائرة قرب مدخل بحر الصين الجنوبي.",
+    "بيانات الاتصال مع قمر صناعي (Inmarsat) تُظهر أن الطائرة اتجهت جنوبًا وأكملت نحو سبع ساعات طيران بعد انقطاع الاتصال.",
+    "تأكد وصول عشرات القطع من الحطام إلى شواطئ المحيط الهندي وإفريقيا، أولها قلاب جناح في جزيرة ريونيون في يوليو 2015.",
+    "لم يُعثر على جسم الطائرة ولا على الصندوقين الأسودين، وتوقفت عمليات البحث الرسمية ثم استُؤنفت بعقود خاصة دون نتيجة مؤكدة."
+  ],
+  hypothesis:[
+    "أن الطائرة واصلت الطيران على الطيار الآلي بعد إطفاء أجهزة الاتصال، وأن نهايتها كانت في جنوب المحيط الهندي قرب ما يُعرف بـ«القوس السابع» — وهذا أساس مناطق البحث.",
+    "فرضيات عن تدخل متعمد من أحد أفراد الطاقم، مدعومة بمسار الرحلة لا بدليل مادي مباشر.",
+    "فرضيات عن عطل ميكانيكي أو حريق، تصطدم بعدم إرسال أي نداء استغاثة."
+  ],
+  folklore:[
+    "روايات عن هبوط الطائرة في قاعدة عسكرية سرية، أو عن «ثقب زمني» ابتلعها، وكلها بلا أي سند.",
+    "قصص عن ركاب ما زالوا على قيد الحياة في جزيرة مجهولة."
+  ],
+  sources:[
+    ["مكتب سلامة النقل الأسترالي (ATSB) — نظرة عامة على البحث","https://www.atsb.gov.au/mh370-search-overview"],
+    ["تقرير البحث التشغيلي عن MH370 (PDF)","https://www.atsb.gov.au/sites/default/files/investigation-reports/operational-search-for-mh370_final_3oct2017.pdf"]
+  ],
+  episode:"https://www.youtube.com/watch?v=WT-gaoiMJac"
+},
+{
+  id:"bermuda", title:"مثلث برمودا", type:"sea", date:"منطقة، لا حادثة واحدة", place:"غرب شمال المحيط الأطلسي",
+  lat:25.5, lon:-70.5, focus:"غرب شمال الأطلسي",
+  established:[
+    "«مثلث برمودا» اسم شعبي وصحفي انتشر بعد مقال لفنسنت غاديس عام 1964، وليس منطقة معترفًا بها رسميًا، ولا حدود محددة لها.",
+    "الحوادث المنسوبة إليه حقيقية وموثقة، مثل فقدان الرحلة 19 عام 1945 والسفينة USS Cyclops عام 1918.",
+    "المنطقة تعبرها أغلب الأعاصير الاستوائية في الأطلسي، ويمر بها تيار الخليج الذي يسبب تغيرات جوية سريعة.",
+    "وكالة NOAA الأمريكية تشير إلى أن الظروف البيئية قد تفسّر معظم حالات الاختفاء المنسوبة إلى المنطقة."
+  ],
+  hypothesis:[
+    "التفسيرات المرجحة: طقس عنيف، تيارات سريعة، أخطاء ملاحية بشرية، وأعماق كبيرة تعقّد العثور على الحطام.",
+    "فرضية انبعاث غاز الميثان من قاع البحر مطروحة علميًا، لكن لا دليل على أنها أغرقت سفينة واحدة."
+  ],
+  folklore:[
+    "أبواب زمنية، بقايا أتلانتس، كائنات فضائية تخطف السفن، وأمواج خارقة من نوع خيالي.",
+    "قصص «سفن مسكونة» تعود للظهور بعد عقود."
+  ],
+  sources:[
+    ["NOAA — ما هو مثلث برمودا؟","https://oceanservice.noaa.gov/facts/bermudatri.html"],
+    ["ملف المنطقة — تاريخ الاسم والحوادث","https://en.wikipedia.org/wiki/Bermuda_Triangle"]
+  ],
+  episode:null
+},
+{
+  id:"dyatlov", title:"حادثة ممر دياتلوف", type:"land", date:"1–2 فبراير 1959", place:"جبال الأورال، روسيا",
+  lat:61.75, lon:59.45, focus:"جبل خولات سياخل، الأورال",
+  established:[
+    "مات تسعة متسلقين ذوي خبرة في ليلة 1–2 فبراير 1959 على منحدر جبل خولات سياخل.",
+    "الخيمة قُطعت من الداخل، وغادرها الجميع إلى الخارج بملابس غير كافية في برد قارس.",
+    "التشريح الرسمي سجّل كسورًا في القفص الصدري وكسرًا في الجمجمة لبعض الضحايا، وإصابات داخلية شديدة دون جروح خارجية مماثلة.",
+    "تحقيق 1959 خلص إلى أن الضحايا واجهوا «قوة طبيعية قاهرة»، وأُغلق الملف."
+  ],
+  hypothesis:[
+    "نموذج فيزيائي محكّم نُشر عام 2021 يشرح انزلاق صفيحة ثلجية تأخر سقوطها ساعات بسبب رياح قوية وحفرة الخيمة — أقوى تفسير متاح حتى الآن.",
+    "فرضيات أخرى: انفجار صوتي، تجربة عسكرية سرية في المنطقة، أو تسمم غذائي."
+  ],
+  folklore:[
+    "«رجل الثلوج» (Yeti)، وأسلحة سوفيتية سرية، وأشباح المتسلقين.",
+    "روايات عن أضواء غريبة في السماء تلك الليلة."
+  ],
+  sources:[
+    ["دراسة Nature (2021): آلية الانهيار الثلجي في حادثة دياتلوف","https://www.nature.com/articles/s43247-020-00081-8"]
+  ],
+  episode:null
+},
+{
+  id:"maryceleste", title:"ماري سيليست", type:"sea", date:"5 ديسمبر 1872", place:"شرق جزر الأزور، الأطلسي",
+  lat:38.33, lon:-17.25, focus:"شرق الأزور",
+  established:[
+    "وُجدت السفينة مهجورة في 5 ديسمبر 1872 على يد طاقم السفينة Dei Gratia، وكانت تبحر بلا قبطان ولا بحارة.",
+    "كان على متنها 1701 برميل من الكحول الصناعي، وآخر تدوينة في سجلها بتاريخ 25 نوفمبر 1872.",
+    "لم يُعثر على قارب النجاة الصغير، ولا على أثر لأي من العشرة الذين كانوا على متنها: القبطان بنجامين بريغز وزوجته وابنتهما وسبعة بحارة.",
+    "لم يكن هناك أثر لعنف أو دماء، وبعض البراميل كانت فارغة جزئيًا."
+  ],
+  hypothesis:[
+    "أبخرة الكحول أو تسرب ماء في العنبر دفع القبطان إلى إخلاء السفينة مؤقتًا، ثم غرق قارب النجاة في عاصفة.",
+    "فرضية «الموجة الزلزالية» التي أزعجت الشحنة وجعلت القبطان يخشى انفجارًا."
+  ],
+  folklore:[
+    "القراصنة، وحش البحر، والأشباح التي أخذت الطاقم.",
+    "تفاصيل كثيرة شائعة اليوم أضافتها قصة آرثر كونان دويل عام 1884، لا السجلات البحرية."
+  ],
+  sources:[
+    ["Britannica — ماري سيليست","https://www.britannica.com/topic/Mary-Celeste"]
+  ],
+  episode:null
+},
+{
+  id:"flight19", title:"الرحلة 19", type:"air", date:"5 ديسمبر 1945", place:"قبالة سواحل فلوريدا",
+  lat:27.6, lon:-79.2, focus:"بين فلوريدا وجزر الباهاما",
+  established:[
+    "خمس قاذفات TBM Avenger و14 طيارًا أقلعت من قاعدة فورت لودرديل في مهمة تدريب على الملاحة.",
+    "القائد تشارلز تايلور أبلغ عن تعطل البوصلة وضياع الطريق، وآخر اتصال كان قرب غروب الشمس.",
+    "طائرة إنقاذ من نوع PBM Mariner انفجرت في الجو خلال البحث، ومات طاقمها الـ13.",
+    "لم يُعثر على حطام أي من الطائرات الست."
+  ],
+  hypothesis:[
+    "خطأ ملاحي أدى إلى نفاد الوقود ثم الهبوط الاضطراري في البحر.",
+    "تحقيق البحرية الأول تذرّع بـ«أسباب مجهولة»، ثم راجع النتائج ونسب الخسارة إلى خطأ القائد."
+  ],
+  folklore:[
+    "ربطها الدائم بمثلث برمودا، وروايات عن اختطاف فضائي.",
+    "قصص عن طائرات «تعود» بعد عقود، وهي حكايات بلا توثيق."
+  ],
+  sources:[
+    ["القيادة التاريخية للبحرية الأمريكية — خسارة الرحلة 19","https://www.history.navy.mil/browse-by-topic/disasters-and-phenomena/flight-19.html"],
+    ["تقارير الحادث الرسمية للرحلة 19","https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/l/loss-of-flight-19-official-accident-reports.html"]
+  ],
+  episode:null
+},
+{
+  id:"cyclops", title:"السفينة USS Cyclops", type:"sea", date:"4 مارس 1918", place:"بين بربادوس وبالتيمور",
+  lat:24.5, lon:-66.5, focus:"المحيط الأطلسي بين بربادوس وبالتيمور",
+  established:[
+    "سفينة نقل فحم تابعة للبحرية الأمريكية غادرت بربادوس في 4 مارس 1918 متجهة إلى بالتيمور، وعلى متنها 306 أشخاص وشحنة خام منجنيز.",
+    "لم ترسل أي نداء استغاثة، ولم يُعثر على أي حطام أو زيت طافٍ.",
+    "كان محركها الأيمن معطلًا، وكانت محمّلة فوق علامات الحمولة الآمنة بحسب تقارير لاحقة.",
+    "أكبر خسارة بشرية في تاريخ البحرية الأمريكية خارج القتال المباشر."
+  ],
+  hypothesis:[
+    "غرق بسبب الحمل الزائد وسوء توزيع خام المنجنيز مع عطل المحرك وطقس عاصف — وهو التفسير الأرجح لدى المؤرخين.",
+    "استهداف بغواصة ألمانية، لكن السجلات الألمانية بعد الحرب لا تؤكد وجود غواصة في المنطقة."
+  ],
+  folklore:[
+    "ضمّها إلى «ضحايا مثلث برمودا».",
+    "قصص عن وحش بحري أو عن سفينة مسكونة."
+  ],
+  sources:[
+    ["القيادة التاريخية للبحرية الأمريكية — سجل السفينة","https://www.history.navy.mil/research/histories/ship-histories/danfs/c/cyclops-fuel-ship-no-4-ii1.html"],
+    ["مجلة Naval History — مصير Cyclops","https://www.usni.org/magazines/naval-history/2020/august/mysterious-fate-cyclops"]
+  ],
+  episode:null
+},
+{
+  id:"stardust", title:"طائرة ستار داست", type:"air", date:"2 أغسطس 1947", place:"جبل توبونغاتو، الأرجنتين",
+  lat:-33.37, lon:-69.76, focus:"الأنديز، غرب الأرجنتين",
+  established:[
+    "طائرة لانكاستريان تابعة لشركة بريطانية أقلعت من بوينس آيرس إلى سانتياغو، وعلى متنها 11 شخصًا: ستة ركاب وخمسة من الطاقم.",
+    "آخر رسالة مورس كانت كلمة «STENDEC»، وتكررت مرتين قبل أربع دقائق من موعد الهبوط المقرر.",
+    "اختفت الطائرة أكثر من خمسين عامًا، ثم ظهرت أجزاء من الحطام من نهر جليدي على جبل توبونغاتو في أواخر التسعينيات، واستُعيدت رفات الضحايا عام 2000.",
+    "النتيجة الفنية: اصطدام بالأرض في رحلة موجّهة (CFIT)."
+  ],
+  hypothesis:[
+    "خطأ ملاحي بسبب الرياح النفاثة، التي لم تكن مفهومة جيدًا آنذاك، جعل الطاقم يظن أنه تجاوز القمم فبدأ الهبوط وهو ما زال خلف قمم مكسوة بالغيوم."
+  ],
+  folklore:[
+    "معنى «STENDEC» الغامض وتفسيراته الفضائية.",
+    "روايات عن اختطاف الطائرة أو هبوطها في مكان آخر."
+  ],
+  sources:[
+    ["ملف الحادث — تفاصيل الموقع والنتيجة الفنية","https://en.wikipedia.org/wiki/Star_Dust_(aircraft)"]
+  ],
+  episode:null
+},
+{
+  id:"somerton", title:"رجل سوميرتون", type:"people", date:"1 ديسمبر 1948", place:"شاطئ سوميرتون، أديلايد",
+  lat:-34.99, lon:138.5, focus:"شاطئ سوميرتون، جنوب أستراليا",
+  established:[
+    "وُجد رجل ميت على الشاطئ دون أي أوراق تُعرّف به، وملابسه منزوعة العلامات التجارية.",
+    "في جيب مخيط في بنطاله ورقة تحمل عبارة «Tamám Shud» (بالفارسية: انتهى).",
+    "العبارة مأخوذة من رباعيات الخيام، وعُثر على نسخة من الكتاب في سيارة قريبة تحمل كتابة بخط اليد لم تُفكّ.",
+    "تحقيق 1949 لم يتوصل إلى هويته ولا إلى سبب الوفاة بشكل قاطع."
+  ],
+  hypothesis:[
+    "في 2022 أعلن فريق بحث (كولين فيتزباتريك وديريك أبوت) أن الرجل هو كارل ويب، مهندس من ملبورن، استنادًا إلى الحمض النووي وعلم السلالات؛ ولم تصدر هوية قضائية رسمية مؤكدة.",
+    "فرضية التسمم أو الانتحار، وفرضية أن الكتاب كان وسيلة تواصل بين شخصين."
+  ],
+  folklore:[
+    "قصص التجسس والحرب الباردة.",
+    "«الرجل الذي لم يكن» وروايات عن شيفرة سرية في الكتاب."
+  ],
+  sources:[
+    ["ABC News — إعلان تحديد هوية رجل سوميرتون (2022)","https://www.abc.net.au/news/2022-07-26/somerton-man-identified-melbourne-born-engineer-researcher-says/101272182"],
+    ["ملف القضية — تفاصيل الوقائع والتحديد","https://en.wikipedia.org/wiki/Somerton_Man"]
+  ],
+  episode:null
+},
+{
+  id:"roanoke", title:"مستعمرة روانوك المفقودة", type:"land", date:"1590", place:"جزيرة روانوك، كارولينا الشمالية",
+  lat:35.94, lon:-75.71, focus:"جزيرة روانوك، الساحل الشرقي لأمريكا",
+  established:[
+    "وصل 117 مستوطنًا بقيادة جون وايت عام 1587 لتأسيس مستعمرة إنجليزية.",
+    "عاد وايت إلى إنجلترا للتزود، وتأخر عودته بسبب حرب الأرمادا الإسبانية.",
+    "عند عودته في أغسطس 1590 وجد المستوطنة مفككة، وكلمة «CROATOAN» محفورة على عمود و«CRO» على شجرة، دون أي أثر للمستوطنين.",
+    "لم يُعثر على رفات جماعية، وحفريات حديثة وجدت آثارًا إنجليزية من القرن السادس عشر في موقع داخلي بعيد عن الجزيرة."
+  ],
+  hypothesis:[
+    "اندماج المستوطنين مع شعب كرواتوان (هاتيراس) أو انتقالهم داخليًا بعد نقص الغذاء.",
+    "هجوم أو وباء أضعف المستعمرة قبل التفرق."
+  ],
+  folklore:[
+    "أشباح المستعمرة المفقودة، وأسطورة فرجينيا دير، والغزال الأبيض.",
+    "قصص عن «سر» محفور لا يُقرأ."
+  ],
+  sources:[
+    ["خدمة المتنزهات الوطنية الأمريكية — المستعمرة المفقودة","https://www.nps.gov/fora/learn/historyculture/the-lost-colony.htm"]
+  ],
+  episode:null
+},
+{
+  id:"franklin", title:"بعثة فرانكلين", type:"land", date:"1845", place:"جزيرة كينغ ويليام، القطب الشمالي الكندي",
+  lat:69.0, lon:-98.5, focus:"جزيرة كينغ ويليام، شمال كندا",
+  established:[
+    "أقلعت بعثة من سفينتين (Erebus وTerror) و129 رجلًا عام 1845 بحثًا عن الممر الشمالي الغربي.",
+    "ملاحظة «فيكتوري بوينت» تفيد بوفاة فرانكلين في يونيو 1847 وتخلي الطاقم عن السفينتين في أبريل 1848.",
+    "مات جميع أفراد البعثة، ولم ينجُ أحد.",
+    "عُثر على حطام Erebus عام 2014 وTerror عام 2016 قرب جزيرة كينغ ويليام."
+  ],
+  hypothesis:[
+    "مزيج من البرد والجوع والإسقربوط والسل، مع فرضية تسمم بالرصاص من معلبات الطعام يختلف الباحثون حولها.",
+    "آثار على العظام تشير إلى أكل لحوم البشر في المرحلة الأخيرة من البعثة."
+  ],
+  folklore:[
+    "«وحش التيرور» كما في الروايات والأفلام.",
+    "لعنات البعثة وروايات أشباح على الجليد."
+  ],
+  sources:[
+    ["Parks Canada — بعثة فرانكلين 1845","https://parks.canada.ca/lhn-nhs/nu/epaveswrecks/culture/histoire-history/expedition"],
+    ["Parks Canada — موقع حطام السفينتين","https://parks.canada.ca/lhn-nhs/nu/epaveswrecks"]
+  ],
+  episode:null
+},
+{
+  id:"dbcooper", title:"قضية دي بي كوبر", type:"air", date:"24 نوفمبر 1971", place:"جنوب غرب ولاية واشنطن",
+  lat:45.9, lon:-122.6, focus:"منطقة القفز، جنوب غرب واشنطن",
+  established:[
+    "رجل اشترى تذكرة باسم «دان كوبر» واختطف طائرة نورث ويست أورينت 305 بين بورتلاند وسياتل.",
+    "طلب 200 ألف دولار وأربع مظلات، وأُطلق سراح 36 راكبًا في سياتل قبل أن تُقلع الطائرة من جديد.",
+    "قفز بالمظلة في ظلمة الليل بين سياتل ورينو، ويُرجّح التحقيق أن مكان القفز كان قرب جنوب غرب واشنطن، ولم يُشاهد بعدها.",
+    "عام 1980 عُثر على 5800 دولار من الفدية بأرقام تسلسلية مطابقة على ضفة نهر كولومبيا.",
+    "لم يُعتقل ولم تُحدد هويته، وأعلن مكتب التحقيقات الفدرالي عام 2016 تعليق التحقيق النشط."
+  ],
+  hypothesis:[
+    "أنه مات في القفزة أو بعدها بقليل، وهو ما ترجّحه معظم التحليلات.",
+    "فرضيات نجاته وعودته لحياة عادية، دون أي دليل مادي."
+  ],
+  folklore:[
+    "قائمة المشتبه بهم الشهيرة، وكلها غير مثبتة.",
+    "قصص عن كنز مدفون من الفدية."
+  ],
+  sources:[
+    ["FBI — ملف قضية دي بي كوبر","https://www.fbi.gov/history/cases-and-criminals/db-cooper-hijacking"],
+    ["FBI Vault — وثائق القضية","https://vault.fbi.gov/D-B-Cooper%20"]
+  ],
+  episode:null
+},
+{
+  id:"ourangmedan", title:"السفينة Ourang Medan", type:"sea", date:"1948 (غير مؤكد)", place:"مضيق ملقا (بحسب الرواية)",
+  lat:3.0, lon:99.0, focus:"مضيق ملقا، إندونيسيا",
+  established:[
+    "لا يوجد أي سجل رسمي لسفينة بهذا الاسم في سجلات الشحن أو التأمين، ولا تحقيق بحري موثق.",
+    "القصة نُشرت بصيغ متضاربة منذ عام 1940، وتباينت مواقعها بين مضيق ملقا وجزر سولومون وجزر مارشال.",
+    "العناصر الثابتة في كل الروايات: نداء استغاثة، طاقم وُجد ميتًا، ثم حريق وغرق."
+  ],
+  hypothesis:[
+    "أن القصة مختلقة أو مبالغ فيها، وهذا ما ترجحه معظم المصادر التي بحثت في السجلات.",
+    "أنها حادثة حقيقية فقدت وثائقها، وهو احتمال ضعيف دون أي سجل."
+  ],
+  folklore:[
+    "تفاصيل «الوجوه المذعورة» و«العيون المفتوحة» رواية صحفية لا دليل عليها.",
+    "قصص عن شحنة مواد كيميائية غير قانونية أو عن سفينة تجسس."
+  ],
+  sources:[
+    ["ملف السفينة — الروايات وتضاربها","https://en.wikipedia.org/wiki/SS_Ourang_Medan"]
+  ],
+  episode:null,
+  note:"تنبيه: هذا الملف هو الوحيد في الخريطة الذي لا يوجد له سجل رسمي. أدرجناه لأنه من أشهر قصص البحر، لكن كل تفاصيله موضع شك."
+}
+];
+const TYPE_LABEL = {air:"طيران", sea:"بحري", land:"بري", people:"أشخاص"};
+
+/* ---------- الخريطة ---------- */
+const W = 1000, LAT_TOP = 84, LAT_BOT = -60, H = W * (LAT_TOP - LAT_BOT) / 360;
+const project = (lat, lon) => [
+  (lon + 180) / 360 * W,
+  (LAT_TOP - lat) / (LAT_TOP - LAT_BOT) * H
+];
+const SVGNS = "http://www.w3.org/2000/svg";
+const el = (name, attrs) => {
+  const n = document.createElementNS(SVGNS, name);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  return n;
+};
+
+const svg = document.getElementById("world");
+const view = { x: 0, y: 0, w: W };
+const viewH = () => view.w * H / W;
+
+function applyView() {
+  svg.setAttribute("viewBox", `${view.x.toFixed(2)} ${view.y.toFixed(2)} ${view.w.toFixed(2)} ${viewH().toFixed(2)}`);
+  const rect = svg.getBoundingClientRect();
+  const scale = (rect.width || W) / view.w;
+  const dotR = 6 / scale, haloR = 11 / scale, hitR = 24 / scale, fs = 12 / scale;
+  const markers = [...svg.querySelectorAll(".marker")];
+  markers.forEach(m => {
+    m.querySelector(".dot").setAttribute("r", dotR.toFixed(2));
+    m.querySelector(".halo").setAttribute("r", haloR.toFixed(2));
+    m.querySelector(".hit").setAttribute("r", hitR.toFixed(2));
+    const t = m.querySelector("text");
+    t.setAttribute("font-size", fs.toFixed(2));
+    t.style.strokeWidth = (3 / scale).toFixed(2) + "px";
+    t.setAttribute("y", (Number(m.dataset.y) - haloR - fs * 0.85).toFixed(2));
+    m.classList.remove("nolabel");
+  });
+  // إخفاء التسميات المتداخلة حتى لا تتكدس على الخريطة
+  const small = scale < 0.6;
+  const placed = [];
+  markers.forEach(m => {
+    if (small) { m.classList.add("nolabel"); return; }
+    const b = m.querySelector("text").getBBox();
+    const box = { x1: b.x - 2, y1: b.y - 1, x2: b.x + b.width + 2, y2: b.y + b.height + 1 };
+    const hits = placed.some(p => !(box.x2 < p.x1 || box.x1 > p.x2 || box.y2 < p.y1 || box.y1 > p.y2));
+    if (hits && !m.classList.contains("active")) m.classList.add("nolabel");
+    else placed.push(box);
+  });
+  svg.style.touchAction = view.w < W - 1 ? "none" : "pan-y";
+}
+
+function clampView() {
+  const h = viewH();
+  view.x = Math.min(Math.max(view.x, 0), W - view.w);
+  view.y = Math.min(Math.max(view.y, 0), H - h);
+}
+
+function zoomBy(factor) {
+  const nw = Math.min(W, Math.max(150, view.w * factor));
+  const k = nw / view.w;
+  const active = state.active && CASES.find(c => c.id === state.active);
+  const cx = active ? project(active.lat, active.lon)[0] : view.x + view.w / 2;
+  const cy = active ? project(active.lat, active.lon)[1] : view.y + viewH() / 2;
+  view.x = cx - (cx - view.x) * k;
+  view.y = cy - (cy - view.y) * k;
+  view.w = nw;
+  clampView();
+  applyView();
+}
+
+function drawBase() {
+  const landG = document.getElementById("land");
+  if (window.WORLD_PATHS) landG.appendChild(el("path", { d: window.WORLD_PATHS, class: "land" }));
+  const grat = document.getElementById("graticule");
+  for (let lon = -180; lon <= 180; lon += 30) {
+    const [x] = project(0, lon);
+    grat.appendChild(el("line", { x1: x, y1: 0, x2: x, y2: H, class: "graticule" }));
+  }
+  for (let lat = -60; lat <= 80; lat += 20) {
+    const [, y] = project(lat, 0);
+    grat.appendChild(el("line", { x1: 0, y1: y, x2: W, y2: y, class: "graticule" }));
+  }
+}
+
+let suppressClick = false;
+function drawMarkers() {
+  const g = document.getElementById("markers");
+  g.textContent = "";
+  CASES.forEach(c => {
+    const [x, y] = project(c.lat, c.lon);
+    const m = el("g", {
+      class: "marker", "data-id": c.id, "data-x": x, "data-y": y, role: "button", tabindex: "0",
+      "aria-label": `${c.title} — ${TYPE_LABEL[c.type]} — ${c.place}`
+    });
+    m.appendChild(el("circle", { class: "halo", cx: x, cy: y, r: 11 }));
+    m.appendChild(el("circle", { class: "dot", cx: x, cy: y, r: 6 }));
+    m.appendChild(el("circle", { class: "hit", cx: x, cy: y, r: 24 }));
+    const t = el("text", { x, y: y - 18, "text-anchor": "middle" });
+    t.textContent = c.title;
+    m.appendChild(t);
+    m.addEventListener("click", () => { if (!suppressClick) openCase(c.id, true); });
+    m.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCase(c.id, true); }
+    });
+    g.appendChild(m);
+  });
+}
+
+/* تحريك الخريطة بالسحب عند التكبير */
+let drag = null;
+svg.addEventListener("pointerdown", e => {
+  if (view.w >= W - 1) return;
+  drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y, moved: 0 };
+  try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+});
+svg.addEventListener("pointermove", e => {
+  if (!drag) return;
+  const rect = svg.getBoundingClientRect();
+  const unitPerPx = view.w / (rect.width || 1);
+  const dx = (e.clientX - drag.x) * unitPerPx;
+  const dy = (e.clientY - drag.y) * unitPerPx;
+  drag.moved = Math.max(drag.moved, Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y));
+  view.x = drag.vx - dx;
+  view.y = drag.vy - dy;
+  clampView();
+  applyView();
+});
+const endDrag = () => {
+  if (!drag) return;
+  if (drag.moved > 6) { suppressClick = true; setTimeout(() => { suppressClick = false; }, 60); }
+  drag = null;
+};
+svg.addEventListener("pointerup", endDrag);
+svg.addEventListener("pointercancel", endDrag);
+svg.addEventListener("pointerleave", endDrag);
+
+document.querySelectorAll(".zoombar button").forEach(b => {
+  b.addEventListener("click", () => {
+    const k = b.dataset.zoom;
+    if (k === "in") zoomBy(1 / 1.7);
+    else if (k === "out") zoomBy(1.7);
+    else { view.x = 0; view.y = 0; view.w = W; applyView(); }
+  });
+});
+window.addEventListener("resize", applyView);
+
+/* ---------- الحالة والتصفية ---------- */
+const state = { q: "", type: "all", active: null };
+const norm = s => (s || "").toString()
+  .replace(/[إأآا]/g, "ا").replace(/[ىي]/g, "ي").replace(/ة/g, "ه")
+  .replace(/[\u064B-\u0652\u0640]/g, "").toLowerCase();
+
+function matches(c) {
+  if (state.type !== "all" && c.type !== state.type) return false;
+  const q = norm(state.q).trim();
+  if (!q) return true;
+  const hay = norm([c.title, c.place, c.date, c.focus, TYPE_LABEL[c.type],
+    ...(c.established || []), ...(c.hypothesis || []), ...(c.folklore || [])].join(" "));
+  return q.split(/\s+/).every(w => hay.includes(w));
+}
+
+function visibleCases() { return CASES.filter(matches); }
+
+function renderChips() {
+  const box = document.getElementById("chips");
+  const opts = [["all", "الكل"], ...Object.entries(TYPE_LABEL)];
+  box.textContent = "";
+  opts.forEach(([key, label]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.textContent = key === "all" ? label : label;
+    b.setAttribute("aria-pressed", String(state.type === key));
+    b.addEventListener("click", () => { state.type = key; renderChips(); renderList(); });
+    box.appendChild(b);
+  });
+}
+
+function renderList() {
+  const list = document.getElementById("list");
+  const count = document.getElementById("count");
+  const items = visibleCases();
+  list.textContent = "";
+  if (!items.length) {
+    const p = document.createElement("p");
+    p.className = "empty";
+    p.textContent = "لا يوجد ملف مطابق. جرّب كلمة أخرى أو أعد التصفية إلى «الكل».";
+    list.appendChild(p);
+  }
+  items.forEach(c => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "item";
+    b.dataset.id = c.id;
+    b.setAttribute("aria-current", String(state.active === c.id));
+    const t = document.createElement("span");
+    t.className = "t";
+    const name = document.createElement("span");
+    name.textContent = c.title;
+    const badge = document.createElement("span");
+    badge.className = "badge " + c.type;
+    badge.textContent = TYPE_LABEL[c.type];
+    t.append(name, badge);
+    const m = document.createElement("span");
+    m.className = "m";
+    m.textContent = `${c.date} · ${c.place}`;
+    b.append(t, m);
+    b.addEventListener("click", () => openCase(c.id, false));
+    list.appendChild(b);
+  });
+  count.textContent = items.length
+    ? `يظهر ${items.length} من ${CASES.length} ملفًا`
+    : `لا نتائج (المجموع ${CASES.length} ملفًا)`;
+  document.querySelectorAll("#markers .marker").forEach(mk => {
+    const c = CASES.find(x => x.id === mk.dataset.id);
+    const on = c && matches(c);
+    mk.classList.toggle("dim", !on);
+    mk.setAttribute("tabindex", on ? "0" : "-1");
+    mk.style.pointerEvents = on ? "auto" : "none";
+  });
+}
+
+/* ---------- بطاقة الملف ---------- */
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const extIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>`;
+const playIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9C22 15.1 22 12 22 12s0-3.1-.4-4.8ZM10 15.2V8.8l5.5 3.2L10 15.2Z"/></svg>`;
+
+function section(cls, title, items) {
+  if (!items || !items.length) return "";
+  return `<section class="sec ${cls}"><h3>${title}</h3><ul>${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></section>`;
+}
+
+function renderPanel() {
+  const panel = document.getElementById("panel");
+  const c = CASES.find(x => x.id === state.active);
+  if (!c) { panel.hidden = true; panel.innerHTML = ""; return; }
+  panel.hidden = false;
+  panel.innerHTML = `
+    <div class="panel-head">
+      <h2 id="panelTitle">${esc(c.title)}</h2>
+      <div class="meta">
+        <span class="badge ${c.type}">${TYPE_LABEL[c.type]}</span>
+        <span>${esc(c.date)}</span>
+        <span>${esc(c.place)}</span>
+      </div>
+      <button class="close" type="button" aria-label="إغلاق البطاقة">✕</button>
+    </div>
+    <div class="panel-body">
+      ${section("ok", "ما يثبته الدليل", c.established)}
+      ${section("hyp", "ما بقي فرضية", c.hypothesis)}
+      ${section("folk", "ما هو فلكلور", c.folklore)}
+      <section class="sec">
+        <h3>المصادر</h3>
+        <ul class="src">
+          ${c.sources.map(([label, url]) => `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${extIcon}<span>${esc(label)}</span></a></li>`).join("")}
+        </ul>
+        ${c.episode ? `<a class="ep" href="${c.episode}" target="_blank" rel="noopener noreferrer">${playIcon} شاهد الحلقة على يوتيوب</a>` : ""}
+        ${c.note ? `<p class="note">${esc(c.note)}</p>` : ""}
+        ${c.episode ? "" : `<p class="note">لم تُنشر حلقة لهذا الملف على القناة بعد؛ البطاقة تعتمد على المصادر المذكورة أعلاه.</p>`}
+      </section>
+    </div>`;
+  panel.querySelector(".close").addEventListener("click", closeCase);
+}
+
+function syncActive() {
+  applyView();
+  document.querySelectorAll("#markers .marker").forEach(mk =>
+    mk.classList.toggle("active", mk.dataset.id === state.active));
+  document.querySelectorAll(".item").forEach(it =>
+    it.setAttribute("aria-current", String(it.dataset.id === state.active)));
+}
+
+function openCase(id, fromMap) {
+  state.active = id;
+  renderPanel();
+  syncActive();
+  if (fromMap) {
+    const panel = document.getElementById("panel");
+    const box = panel.getBoundingClientRect();
+    if (box.top < 0 || box.bottom > window.innerHeight) {
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+  const btn = document.querySelector(`.item[data-id="${id}"]`);
+  if (!fromMap && btn) btn.focus({ preventScroll: true });
+}
+
+function closeCase() {
+  const last = state.active;
+  state.active = null;
+  renderPanel();
+  syncActive();
+  const mk = document.querySelector(`#markers .marker[data-id="${last}"]`);
+  if (mk) mk.focus({ preventScroll: true });
+}
+
+/* ---------- التشغيل ---------- */
+drawBase();
+drawMarkers();
+applyView();
+renderChips();
+renderList();
+renderPanel();
+
+document.getElementById("q").addEventListener("input", e => {
+  state.q = e.target.value;
+  renderList();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && state.active) closeCase();
+});
+</script>
+</body>
+</html>
