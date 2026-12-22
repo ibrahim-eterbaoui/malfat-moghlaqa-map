@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ibrahim-eterbaoui.github.io/malfat-moghlaqa-map/sitemap.xml
